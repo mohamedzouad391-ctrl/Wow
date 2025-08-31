@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Moumen ZwD | Magic AI Cloud Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- خطوط وأيقونات عصرية -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    :root {
+      --main-gradient: linear-gradient(120deg,#c2e9fb 0%, #a1c4fd 100%);
+      --glass-bg: rgba(255,255,255,0.18);
+      --border-glass: 1.5px solid rgba(255,255,255,0.24);
+      --shadow-glass: 0 8px 38px rgba(99,170,255,0.16);
+      --main-color: #3a8dde;
+      --accent-color: #7de2fc;
+      --hover-color: #26b47a;
+      --footer-gradient: linear-gradient(90deg, #a1c4fd 0%, #c2e9fb 100%);
+      --magic-particles: #ffffff;
+    }
+    
+    /* تأثيرات سحرية جديدة */
+    .magic-sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--magic-particles);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 9999;
+    }
+    
+    @keyframes sparkle {
+      0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1);
+        opacity: 0;
+      }
+    }
+    
+    /* تأثيرات النص السحري */
+    .magic-text {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .magic-text::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.5s ease;
+    }
+    
+    .magic-text:hover::after {
+      transform: scaleX(1);
+    }
+    
+    /* تأثيرات السحابة المحسنة */
+    .cloud {
+      position:absolute; 
+      border-radius:50%; 
+      background: #fff;
+      opacity: 0.22; 
+      filter: blur(28px); 
+      animation: cloudMove 22s infinite alternate ease-in-out;
+    }
+    
+    @keyframes cloudMove {
+      0% {
+        transform: translateX(0) translateY(0);
+      }
+      50% {
+        transform: translateX(30px) translateY(10px);
+      }
+      100% {
+        transform: translateX(50px) translateY(0);
+      }
+    }
+    
+    /* تأثيرات النجوم المحسنة */
+    .star {
+      position: absolute; 
+      border-radius: 50%; 
+      background: #fff;
+      opacity: 0.14; 
+      filter: blur(3px); 
+      animation: starMove 10s infinite ease-in-out;
+    }
+    
+    @keyframes starMove {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.14;
+      }
+      50% {
+        opacity: 0.24;
+      }
+      100% {
+        transform: translateY(-30px) rotate(180deg);
+        opacity: 0.14;
+      }
+    }
+    
+    /* تأثيرات الأفاتار المحسنة */
+    .avatar {
+      width:124px;
+      height:124px;
+      border-radius:50%;
+      border:5px solid var(--main-color);
+      background:#fff;
+      object-fit:cover;
+      box-shadow:0 8px 32px rgba(60,110,180,0.18);
+      margin-bottom:18px;
+      transition: all 0.4s ease;
+      animation: avatarPulse 2.8s infinite, avatarFloat 6s infinite ease-in-out;
+    }
+    
+    @keyframes avatarFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+    
+    .avatar:hover {
+      transform: scale(1.09) rotate(5deg);
+      box-shadow: 0 12px 40px rgba(60,110,180,0.3);
+    }
+    
+    /* تأثيرات الأزرار المحسنة */
+    .ai-btn, .lang-switch, .contact-form button {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .ai-btn::before, .lang-switch::before, .contact-form button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: all 0.6s ease;
+    }
+    
+    .ai-btn:hover::before, .lang-switch:hover::before, .contact-form button:hover::before {
+      left: 100%;
+    }
+    
+    /* تأثيرات الكلاس المحسنة */
+    .glass {
+      background: var(--glass-bg); 
+      border-radius: 26px;
+      box-shadow: var(--shadow-glass);
+      padding: 35px 28px; 
+      margin: 28px auto;
+      max-width: 1000px;
+      position: relative; 
+      z-index: 1;
+      backdrop-filter: blur(17px);
+      border: var(--border-glass);
+      transition: all 0.5s ease;
+      overflow: hidden;
+    }
+    
+    .glass::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+      opacity: 0;
+    }
+    
+    .glass:hover::before {
+      animation: glassShine 1.5s ease;
+    }
+    
+    @keyframes glassShine {
+      0% {
+        opacity: 0;
+        transform: rotate(45deg) translate(-20%, -20%);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(45deg) translate(20%, 20%);
+      }
+    }
+    
+    .glass:hover {
+      box-shadow: 0 18px 42px rgba(74,144,226,0.22);
+      transform: translateY(-5px);
+    }
+    
+    /* تأثيرات المهارات والشهادات المحسنة */
+    .skill, .cert {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .skill::after, .cert::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--main-color), var(--accent-color));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    
+    .skill:hover::after, .cert:hover::after {
+      transform: scaleX(1);
+    }
+    
+    /* تأثيرات النوافذ المنبثقة المحسنة */
+    .popup, .cert-popup {
+      animation: popupAnim 0.59s, popupFloat 4s infinite ease-in-out 0.59s;
+    }
+    
+    @keyframes popupFloat {
+      0%, 100% {
+        transform: translate(-50%, -50%);
+      }
+      50% {
+        transform: translate(-50%, calc(-50% - 8px));
+      }
+    }
+    
+    /* تأثيرات النموذج المحسنة */
+    .contact-form input, .contact-form textarea, .ai-input, .chatbot-input {
+      transition: all 0.3s ease;
+    }
+    
+    .contact-form input:focus, .contact-form textarea:focus, .ai-input:focus, .chatbot-input:focus {
+      box-shadow: 0 2px 14px #7de2fc, 0 0 0 2px var(--accent-color);
+      transform: translateY(-2px);
+    }
+    
+    /* تأثيرات الصور المحسنة */
+    .popup-img, .ai-img-preview, .cert-popup-img {
+      transition: all 0.5s ease;
+      cursor: pointer;
+    }
+    
+    .popup-img:hover, .ai-img-preview:hover, .cert-popup-img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    /* تأثيرات الأيقونات الاجتماعية المحسنة */
+    .contact-social a {
+      position: relative;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+    
+    .contact-social a:hover {
+      transform: translateY(-5px) scale(1.2);
+      color: var(--hover-color);
+    }
+    
+    /* تأثيرات الفوتر المحسنة */
+    .footer {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: translateX(-100%);
+    }
+    
+    .footer:hover::before {
+      animation: footerShine 1.5s ease;
+    }
+    
+    @keyframes footerShine {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+    
+    /* تأثيرات الظل للنصوص */
+    .text-glow {
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+    
+    /* تأثيرات الوضع الليلي */
+    body.night-mode {
+      --main-gradient: linear-gradient(120deg, #0a192f 0%, #112240 100%);
+      --glass-bg: rgba(23, 42, 69, 0.18);
+      --border-glass: 1.5px solid rgba(100, 255, 218, 0.24);
+      --shadow-glass: 0 8px 38px rgba(2, 12, 27, 0.16);
+      --main-color: #64ffda;
+      --accent-color: #8892b0;
+      --hover-color: #64ffda;
+      --footer-gradient: linear-gradient(90deg, #112240 0%, #0a192f 100%);
+      --magic-particles: #64ffda;
+      color: #ccd6f6;
+    }
+    
+    .night-mode .cloud {
+      background: #112240;
+    }
+    
+    .night-mode .star {
+      background: #64ffda;
+    }
+    
+    .night-mode .skill, .night-mode .cert {
+      background: linear-gradient(120deg, #112240 60%, #0a192f 100%);
+      color: #ccd6f6;
+    }
+    
+    .night-mode .ai-box {
+      background: linear-gradient(120deg, #112240 60%, #0a192f 100%);
+      color: #ccd6f6;
+    }
+    
+    .night-mode .contact-form {
+      background: rgba(23, 42, 69, 0.93);
+    }
+    
+    .night-mode .contact-form input, 
+    .night-mode .contact-form textarea,
+    .night-mode .ai-input,
+    .night-mode .chatbot-input {
+      background: #0a192f;
+      border-color: #64ffda;
+      color: #ccd6f6;
+    }
+    
+    .night-mode .chatbot-messages {
+      background: #0a192f;
+      border-color: #64ffda;
+      color: #ccd6f6;
+    }
+    
+    /* بقية الأنماط الأصلية */
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Montserrat','Cairo',sans-serif;
+      color: #202020;
+      background: var(--main-gradient);
+      transition: background 1.2s, color 0.6s;
+      overflow-x: hidden;
+    }
+    
+    .background-anim {
+      position: fixed; top:0; left:0; width:100vw; height:100vh; z-index:-1;
+      overflow:hidden; pointer-events:none;
+    }
+    
+    .cloud1 {width:350px;height:120px;top:6%;left:4%;animation-delay:0s;}
+    .cloud2 {width:250px;height:90px;top:43%;left:72%;animation-delay:3s;}
+    .cloud3 {width:190px;height:120px;top:65%;left:14%;animation-delay:8s;}
+    .cloud4 {width:170px;height:90px;top:60%;left:57%;animation-delay:5.5s;}
+    
+    .star1 {width:74px;height:74px;top:19%;left:10%;animation-delay:1s;}
+    .star2 {width:56px;height:56px;top:75%;left:83%;animation-delay:2.7s;}
+    .star3 {width:43px;height:43px;top:19%;left:88%;animation-delay:4.2s;}
+    .star4 {width:34px;height:34px;top:55%;left:51%;animation-delay:7.1s;}
+    
+    .container {max-width:1150px;margin:auto;padding:24px;}
+    
+    .header {
+      text-align:center;padding:54px 12px 12px 12px;
+      position:relative;
+      z-index:2;
+    }
+    
+    @keyframes avatarPulse {0%{box-shadow:0 0 0 0 var(--accent-color);}70%{box-shadow:0 0 0 18px rgba(122,222,252,0);}100%{box-shadow:0 0 0 0 var(--accent-color);}}
+    
+    .name {
+      font-size:2.9em;font-weight:700;
+      background:linear-gradient(90deg,var(--main-color),var(--accent-color));
+      color:transparent;
+      -webkit-background-clip:text;
+      background-clip:text;
+      margin-bottom:8px;letter-spacing:3px;
+      animation: magicText 2.5s infinite alternate;
+    }
+    
+    @keyframes magicText {to{letter-spacing:8px;}}
+    
+    .subtitle {
+      font-size:1.18em;color:#3072b7;
+      font-family:'Cairo',sans-serif;margin-bottom:18px;font-weight:600;
+    }
+    
+    .lang-switch {
+      position:absolute;top:20px;right:20px;
+      font-size:1em;border:none;background:var(--main-color);
+      color:#fff;border-radius:12px;
+      padding:8px 17px;cursor:pointer;
+      transition:background 0.3s;
+      z-index:10;
+      box-shadow:0 1px 8px var(--accent-color);
+    }
+    
+    .lang-switch:hover{background:var(--accent-color);color:#222;}
+    
+    .section-title {
+      font-size:1.55em;font-weight:700;color:var(--main-color);
+      margin-bottom:24px;letter-spacing:1.3px;
+      text-align:left;
+      animation: sectionAnim 2.2s infinite alternate;
+    }
+    
+    @keyframes sectionAnim {to{color:var(--hover-color);}}
+    
+    .skills-list, .certs-list {
+      display:flex;flex-wrap:wrap;gap:21px;justify-content:center;
+    }
+    
+    .skill, .cert {
+      background:linear-gradient(120deg,#d6eaff 60%,#f1f9ff 100%);
+      border-radius:16px;box-shadow:0 1px 8px rgba(74,144,226,0.10);
+      min-width:130px;max-width:190px;padding:17px 15px;
+      font-size:1.07em;cursor:pointer;transition:transform 0.27s,background 0.33s;
+      text-align:center;position:relative;
+      font-weight:600;
+      animation: pulseAnim 3.8s infinite;
+    }
+    
+    .skill:hover, .cert:hover {
+      transform:scale(1.16) rotate(-2.5deg);
+      background:linear-gradient(120deg,var(--accent-color) 74%,#e0eafc 100%);
+      color:var(--main-color);
+      box-shadow:0 8px 32px rgba(161,196,253,0.2);
+    }
+    
+    @keyframes pulseAnim {0%{box-shadow:0 0 0 0 var(--accent-color);}70%{box-shadow:0 0 0 18px rgba(122,222,252,0);}100%{box-shadow:0 0 0 0 var(--accent-color);}}
+    
+    .popup, .cert-popup {
+      position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(1);
+      background:rgba(255,255,255,0.99);
+      border-radius:26px;box-shadow:0 18px 42px rgba(161,196,253,0.27);
+      padding:41px 33px;z-index:4000;min-width:340px;max-width:96vw;
+      transition:opacity 0.5s,transform 0.5s;
+      opacity:1;
+    }
+    
+    @keyframes popupAnim {
+      0%{transform:translate(-50%,-50%) scale(0.66);opacity:0;}
+      100%{transform:translate(-50%,-50%) scale(1);opacity:1;}
+    }
+    
+    .popup-close, .cert-popup-close {
+      position:absolute;top:13px;right:13px;
+      font-size:1.3em;color:var(--main-color);background:none;
+      border:none;cursor:pointer;font-weight:700;
+      transition:color 0.23s;
+    }
+    
+    .popup-close:hover, .cert-popup-close:hover {color:var(--hover-color);}
+    
+    .popup-img {width:100%;max-width:340px;border-radius:15px;box-shadow:0 2px 13px #e0eafc;margin-bottom:13px;}
+    
+    .popup-title {font-size:1.22em;font-weight:700;color:#3072b7;}
+    
+    .popup-desc {margin:10px 0 0 0;color:#2e3a4d;font-size:1.08em;}
+    
+    .cert-popup-img {width:100px;border-radius:13px;margin-bottom:11px;}
+    
+    .fake-cert {
+      background:linear-gradient(120deg,#a8edea 45%,#fed6e3 100%);
+      border-radius:21px;padding:29px;text-align:center;
+      box-shadow:0 2px 13px #d6eaff;
+      font-family:'Cairo',sans-serif;
+      margin-bottom:9px;
+      position:relative;animation: certAnim 1.5s alternate infinite;
+    }
+    
+    .fake-cert-title {font-weight:700;font-size:1.22em;}
+    
+    .fake-cert-name {font-size:1.08em;}
+    
+    .fake-cert-footer {font-size:1.00em;color:#3072b7;margin-top:9px;}
+    
+    @keyframes certAnim {to{background:linear-gradient(120deg,#fed6e3 45%,#a8edea 100%);}}
+    
+    .ai-playground {
+      display:flex;flex-wrap:wrap;gap:38px;justify-content:center;
+    }
+    
+    .ai-box {
+      background:linear-gradient(120deg,#ebf4fa 60%,#f9fbfd 100%);
+      border-radius:18px;box-shadow:0 1px 8px rgba(74,144,226,0.09);
+      min-width:265px;max-width:350px;flex:1 0 265px;
+      font-size:1.07em;text-align:center;position:relative;
+      padding:23px 16px;
+      animation: pulseAnim 2.8s infinite;
+      transition:box-shadow 0.3s;
+    }
+    
+    .ai-title {font-weight:700;margin-bottom:13px;}
+    
+    .ai-btn {
+      background:var(--main-color);color:#fff;border:none;
+      border-radius:9px;padding:8px 18px;
+      cursor:pointer;font-size:1.07em;margin-top:8px;
+      transition:background 0.3s,box-shadow 0.3s;
+      box-shadow:0 1px 8px var(--accent-color);
+      font-weight:600;
+    }
+    
+    .ai-btn:hover{background:var(--accent-color);color:#222;box-shadow:0 2px 14px var(--accent-color);}
+    
+    .ai-input {width:92%;padding:8px 11px;border-radius:9px;
+      border:1.5px solid #c2e4ff;margin-bottom:9px;font-size:1.07em;}
+    
+    .ai-img-preview {width:100%;height:140px;object-fit:cover;border-radius:13px;
+      box-shadow:0 1px 8px #e0eafc;margin-bottom:10px;}
+    
+    .chatbot-messages {
+      height:120px;overflow-y:auto;background:#fff;
+      border-radius:9px;margin-bottom:11px;font-size:1.06em;
+      padding:9px;box-shadow:0 1px 8px #e0eafc;text-align:left;
+      border:1px solid #e0eafc;
+    }
+    
+    .chatbot-input {width:92%;padding:8px 11px;border-radius:9px;
+      border:1.5px solid #c2e4ff;margin-bottom:9px;font-size:1.07em;}
+    
+    .contact-social {
+      margin:21px 0 0 0;text-align:center;
+      font-size:1.45em;letter-spacing:8px;
+    }
+    
+    .contact-social a {
+      color:var(--main-color);margin:0 9px;transition:color 0.25s;
+      text-decoration:none;
+    }
+    
+    .contact-social a:hover {color:var(--hover-color);}
+    
+    .contact-phone {
+      display:block;text-align:center;font-size:1.09em;
+      color:#3072b7;padding:9px 0;font-weight:600;}
+    
+    .contact-form {
+      max-width:440px;margin:20px auto 0 auto;text-align:center;
+      background:rgba(255,255,255,0.93);border-radius:15px;
+      box-shadow:0 1px 8px #e0eafc;padding:21px 16px;
+      animation: pulseAnim 2.9s infinite;
+    }
+    
+    .contact-form input, .contact-form textarea {
+      width:97%;padding:10px 8px;margin-bottom:13px;
+      border-radius:9px;border:1.5px solid #c2e4ff;
+      font-size:1.07em;background:#f9fbfd;
+      transition:box-shadow 0.3s;
+    }
+    
+    .contact-form input:focus, .contact-form textarea:focus {box-shadow:0 2px 14px var(--accent-color);}
+    
+    .contact-form button {
+      background:var(--main-color);color:#fff;
+      border:none;border-radius:9px;padding:10px 22px;
+      cursor:pointer;font-size:1.07em;font-weight:600;
+      box-shadow:0 1px 8px var(--accent-color);
+      transition:background 0.3s;
+    }
+    
+    .contact-form button:hover {background:var(--accent-color);color:#222;}
+    
+    .contact-result {margin-top:14px;text-align:center;font-size:1.09em;}
+    
+    .footer {
+      margin:45px 0 0 0;text-align:center;
+      font-size:1.07em;background:var(--footer-gradient);
+      color:var(--main-color);padding:24px 0 13px 0;z-index:2;position:relative;
+      border-top-left-radius:30px;border-top-right-radius:30px;
+      font-family:'Cairo',sans-serif;
+      box-shadow:0 -2px 18px rgba(161,196,253,0.27);
+    }
+    
+    @media (max-width:1100px){
+      .container {max-width:99vw;}
+      .glass{padding:16px 6px;}
+      .skills-list,.certs-list,.ai-playground{gap:14px;}
+    }
+    
+    @media (max-width:600px){
+      .header{padding:22px 2px 7px 2px;}
+      .glass{padding:7px 2px;}
+      .avatar{width:70px;height:70px;}
+      .name{font-size:1.55em;}
+      .section-title{font-size:1.18em;}
+    }
+    
+    /* أزرار إضافية */
+    .theme-switch {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--main-color);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2em;
+      transition: all 0.3s ease;
+    }
+    
+    .theme-switch:hover {
+      transform: rotate(180deg) scale(1.1);
+      background: var(--accent-color);
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <!-- خلفية متحركة -->
+  <div class="background-anim">
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+    <div class="star star1"></div>
+    <div class="star star2"></div>
+    <div class="star star3"></div>
+    <div class="star star4"></div>
+  </div>
+  
+  <!-- زر تبديل الوضع الليلي -->
+  <button class="theme-switch" id="themeSwitch">🌙</button>
+  
+  <div class="container">
+    <div class="header">
+      <img class="avatar" src="https://i.postimg.cc/g26Tg0t1/received-1351944056357455.jpg" alt="Avatar">
+      <div class="name magic-text" id="name">Moumen ZwD</div>
+      <div class="subtitle text-glow" id="subtitle">Full-stack developer & AI magician</div>
+      <button class="lang-switch" id="langBtn">العربية</button>
+    </div>
+    
+    <div class="glass">
+      <div class="section-title magic-text" id="skillsTitle">Skills</div>
+      <div class="skills-list" id="skillsList"></div>
+    </div>
+    
+    <div class="glass">
+      <div class="section-title magic-text" id="certsTitle">Certificates</div>
+      <div class="certs-list" id="certsList"></div>
+    </div>
+    
+    <div class="glass">
+      <div class="section-title magic-text" id="aiTitle">AI Playground</div>
+      <div class="ai-playground">
+        <!-- Chatbot Box -->
+        <div class="ai-box">
+          <div class="ai-title magic-text" id="chatbotTitle">AI Chatbot</div>
+          <div class="chatbot-messages" id="chatbotMessages"></div>
+          <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Ask me anything...">
+          <button class="ai-btn" onclick="sendMessage()" id="sendBtnText">Send</button>
+        </div>
+        
+        <!-- Image Generation Box -->
+        <div class="ai-box">
+          <div class="ai-title magic-text" id="imgGenTitle">AI Image Generator</div>
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?fit=crop&w=340&q=80" class="ai-img-preview" id="aiImg">
+          <input type="text" class="ai-input" id="imgPrompt" placeholder="Describe your image...">
+          <button class="ai-btn" onclick="generateImg()" id="imgGenBtnText">Generate</button>
+        </div>
+        
+        <!-- Translator Box -->
+        <div class="ai-box">
+          <div class="ai-title magic-text" id="transTitle">AI Translator</div>
+          <input type="text" class="ai-input" id="transInput" placeholder="Type text to translate...">
+          <button class="ai-btn" onclick="translateText()" id="transBtnText">Translate</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="glass">
+      <div class="section-title magic-text">Contact</div>
+      <div class="contact-form">
+        <form id="contactForm">
+          <input type="text" id="contactName" name="name" placeholder="Name" required>
+          <input type="email" id="contactEmail" name="email" placeholder="Email" required>
+          <input type="text" id="contactSubject" name="subject" placeholder="Subject" required>
+          <textarea id="contactMsg" name="message" rows="3" placeholder="Message" required></textarea>
+          <button type="submit" id="contactBtn">Send</button>
+        </form>
+        <div class="contact-result" id="contactResult"></div>
+      </div>
+      <div class="contact-social">
+        <a href="https://www.facebook.com/zwad.bd.almwmn" target="_blank"><i class="fab fa-facebook fa-lg"></i></a>
+        <a href="https://x.com/MoumenZwD10?s=09" target="_blank"><i class="fab fa-twitter fa-lg"></i></a>
+        <a href="https://www.linkedin.com/in/mohamed-zouad-212502381?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin fa-lg"></i></a>
+        <a href="Github.com/mohamedzouad391-ctrl/Abdelmoumen.github" target="_blank"><i class="fab fa-github fa-lg"></i></a>
+        <a href="https://www.instagram.com/zwdbdlmwmn?igsh=MWhrZDB2eGM5ajBrYw==" target="_blank"><i class="fab fa-instagram fa-lg"></i></a>
+      </div>
+      <span class="contact-phone"><i class="fas fa-phone"></i>0667956540</span>
+    </div>
+    
+    <div class="footer text-glow" id="footerText">Made by Moumen ZwD &mdash; 2025 &copy; All rights reserved.</div>
+  </div>
+  
+  <!-- نافذة المشروع -->
+  <div class="popup" id="popup" style="display:none;">
+    <button class="popup-close" onclick="closePopup()">✖</button>
+    <img class="popup-img" id="popupImg" src="">
+    <div class="popup-title magic-text" id="popupTitle"></div>
+    <div class="popup-desc" id="popupDesc"></div>
+  </div>
+  
+  <!-- نافذة الشهادة -->
+  <div class="cert-popup" id="certPopup" style="display:none;">
+    <button class="cert-popup-close" onclick="closeCertPopup()">✖</button>
+    <div class="fake-cert">
+      <img class="cert-popup-img" id="certPopupImg" src="">
+      <div class="fake-cert-title magic-text" id="certPopupTitle"></div>
+      <div class="fake-cert-name" id="certPopupName"></div>
+      <div class="fake-cert-footer" id="certPopupFooter"></div>
+    </div>
+  </div>
+
+  <script>
+    // بيانات الموقع باللغتين
+    let lang = 'en';
+    let nightMode = false;
+    
+    const skills = {
+      en: [
+        { name: "AI Wizardry", project: { title: "AI Visualizer", desc: "An app that visualizes neural networks and lets users play with AI magic.", img: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80" } },
+        { name: "Cloud Engineering", project: { title: "Cloud Syncer", desc: "Real-time cloud file sync platform, inspired by iCloud.", img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?fit=crop&w=400&q=80" } },
+        { name: "JavaScript Master", project: { title: "JS Animations", desc: "Stunning web animations using JS and CSS for modern UX.", img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80" } },
+        { name: "UI/UX Design", project: { title: "Glassmorphism Gallery", desc: "Showcase gallery with glass effect and interactive elements.", img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?fit=crop&w=400&q=80" } },
+        { name: "Python Automation", project: { title: "SmartBot", desc: "AI chatbot that automates daily tasks and learns from users.", img: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?fit=crop&w=400&q=80" } },
+        { name: "React & Next.js", project: { title: "Realtime Portfolio", desc: "My dynamic portfolio built with React and Next.js.", img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?fit=crop&w=400&q=80" } }
+      ],
+      ar: [
+        { name: "ساحر الذكاء الاصطناعي", project: { title: "منصة تصور الذكاء", desc: "تطبيق يعرض الشبكات العصبية ويتيح اللعب بسحر الذكاء.", img: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80" } },
+        { name: "هندسة السحابة", project: { title: "منصة مزامنة سحابية", desc: "منصة مزامنة ملفات سحابية لحظية مستوحاة من iCloud.", img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?fit=crop&w=400&q=80" } },
+        { name: "محترف جافاسكريبت", project: { title: "تحريك الويب", desc: "تحريك مواقع مذهل باستخدام JS وCSS.", img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80" } },
+        { name: "تصميم واجهات حديثة", project: { title: "معرض الزجاجية", desc: "معرض صور بتأثير الزجاج وتفاعلات عصرية.", img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?fit=crop&w=400&q=80" } },
+        { name: "أتمتة بايثون", project: { title: "بوت ذكي", desc: "بوت ذكاء اصطناعي يعمل مهام يومية ويتعلم من المستخدمين.", img: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?fit=crop&w=400&q=80" } },
+        { name: "React و Next.js", project: { title: "بورتفوليو حي", desc: "ملف أعمال ديناميكي مبني بـ React وNext.js.", img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?fit=crop&w=400&q=80" } }
+      ]
+    };
+    
+    const certs = {
+      en: [
+        { name: "Google AI Certified", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/320px-Google_2015_logo.svg.png", footer: "Issued: 2025 | Google AI School" },
+        { name: "AWS Cloud Master", img: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg", footer: "Issued: 2024 | AWS Academy" },
+        { name: "React Pro", img: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg", footer: "Issued: 2023 | Meta" },
+        { name: "Python Guru", img: "https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg", footer: "Issued: 2023 | Python Foundation" }
+      ],
+      ar: [
+        { name: "شهادة جوجل للذكاء الاصطناعي", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/320px-Google_2015_logo.svg.png", footer: "تاريخ الإصدار: 2025 | مدرسة جوجل AI" },
+        { name: "خبير سحابة AWS", img: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg", footer: "تاريخ الإصدار: 2024 | أكاديمية AWS" },
+        { name: "محترف React", img: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg", footer: "تاريخ الإصدار: 2023 | Meta" },
+        { name: "خبير بايثون", img: "https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg", footer: "تاريخ الإصدار: 2023 | مؤسسة بايثون" }
+      ]
+    };
+    
+    // نصوص الموقع
+    const texts = {
+      en: {
+        name: "Moumen ZwD",
+        subtitle: "Full-stack developer & AI magician",
+        skillsTitle: "Skills",
+        certsTitle: "Certificates",
+        aiTitle: "AI Playground",
+        chatbotTitle: "AI Chatbot",
+        sendBtnText: "Send",
+        imgGenTitle: "AI Image Generator",
+        imgGenBtnText: "Generate",
+        transTitle: "AI Translator",
+        transBtnText: "Translate",
+        footerText: "Made by Moumen ZwD — 2025 © All rights reserved.",
+        langBtn: "العربية"
+      },
+      ar: {
+        name: "مومن زواد",
+        subtitle: "مطور شامل وساحر ذكاء اصطناعي",
+        skillsTitle: "المهارات",
+        certsTitle: "الشهادات",
+        aiTitle: "ساحة الذكاء الاصطناعي",
+        chatbotTitle: "الدردشة الذكية",
+        sendBtnText: "إرسال",
+        imgGenTitle: "مولد الصور الذكي",
+        imgGenBtnText: "أنشئ صورة",
+        transTitle: "مترجم ذكي",
+        transBtnText: "ترجم",
+        footerText: "تم الإنشاء بواسطة مومن زواد — 2025 © جميع الحقوق محفوظة.",
+        langBtn: "English"
+      }
+    };
+
+    // تهيئة الجسيمات السحرية
+    function createMagicParticles(e) {
+      const particles = document.createElement('div');
+      particles.classList.add('magic-sparkle');
+      
+      const size = Math.random() * 8 + 4;
+      particles.style.width = `${size}px`;
+      particles.style.height = `${size}px`;
+      
+      const x = e.clientX;
+      const y = e.clientY;
+      
+      particles.style.left = `${x}px`;
+      particles.style.top = `${y}px`;
+      
+      const tx = (Math.random() - 0.5) * 100;
+      const ty = (Math.random() - 0.5) * 100;
+      
+      particles.style.setProperty('--tx', `${tx}px`);
+      particles.style.setProperty('--ty', `${ty}px`);
+      
+      document.body.appendChild(particles);
+      
+      particles.style.animation = `sparkle ${Math.random() * 1 + 0.5}s forwards`;
+      
+      setTimeout(() => {
+        particles.remove();
+      }, 1000);
+    }
+    
+    // تفعيل الجسيمات السحرية عند النقر
+    document.addEventListener('click', (e) => {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => createMagicParticles(e), i * 100);
+      }
+    });
+    
+    // تبديل الوضع الليلي
+    document.getElementById('themeSwitch').onclick = function() {
+      nightMode = !nightMode;
+      if (nightMode) {
+        document.body.classList.add('night-mode');
+        this.textContent = '☀️';
+      } else {
+        document.body.classList.remove('night-mode');
+        this.textContent = '🌙';
+      }
+    };
+    
+    // تعيين اللغة
+    document.getElementById('langBtn').onclick = function() {
+      lang = (lang === 'en') ? 'ar' : 'en';
+      setLang();
+    };
+    
+    function setLang() {
+      document.getElementById('name').textContent = texts[lang].name;
+      document.getElementById('subtitle').textContent = texts[lang].subtitle;
+      document.getElementById('skillsTitle').textContent = texts[lang].skillsTitle;
+      document.getElementById('certsTitle').textContent = texts[lang].certsTitle;
+      document.getElementById('aiTitle').textContent = texts[lang].aiTitle;
+      document.getElementById('chatbotTitle').textContent = texts[lang].chatbotTitle;
+      document.getElementById('sendBtnText').textContent = texts[lang].sendBtnText;
+      document.getElementById('imgGenTitle').textContent = texts[lang].imgGenTitle;
+      document.getElementById('imgGenBtnText').textContent = texts[lang].imgGenBtnText;
+      document.getElementById('transTitle').textContent = texts[lang].transTitle;
+      document.getElementById('transBtnText').textContent = texts[lang].transBtnText;
+      document.getElementById('footerText').textContent = texts[lang].footerText;
+      document.getElementById('langBtn').textContent = texts[lang].langBtn;
+      document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      
+      // المهارات
+      let skillsHtml = '';
+      skills[lang].forEach((s, i) => {
+        skillsHtml += `<div class="skill" onclick="showSkillProject(${i})">${s.name}</div>`;
+      });
+      document.getElementById('skillsList').innerHTML = skillsHtml;
+      
+      // الشهادات
+      let certsHtml = '';
+      certs[lang].forEach((c, i) => {
+        certsHtml += `<div class="cert" onclick="showCert(${i})">${c.name}</div>`;
+      });
+      document.getElementById('certsList').innerHTML = certsHtml;
+      
+      // تهيئة الحقول التواصل
+      document.getElementById('contactName').placeholder = (lang==='ar')?"الاسم":"Name";
+      document.getElementById('contactEmail').placeholder = (lang==='ar')?"البريد الإلكتروني":"Email";
+      document.getElementById('contactSubject').placeholder = (lang==='ar')?"الموضوع":"Subject";
+      document.getElementById('contactMsg').placeholder = (lang==='ar')?"رسالتك...":"Message";
+      document.getElementById('contactBtn').textContent = (lang==='ar')?"إرسال":"Send";
+      
+      // إضافة تأثير سحري عند تغيير اللغة
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => createMagicParticles({clientX: window.innerWidth/2, clientY: window.innerHeight/2}), i * 100);
+      }
+    }
+    
+    setLang();
+
+    // نافذة المشاريع
+    function showSkillProject(idx) {
+      const project = skills[lang][idx].project;
+      document.getElementById('popupImg').src = project.img;
+      document.getElementById('popupTitle').textContent = project.title;
+      document.getElementById('popupDesc').textContent = project.desc;
+      document.getElementById('popup').style.display = 'block';
+      
+      // إضافة تأثير سحري
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => createMagicParticles({clientX: window.innerWidth/2, clientY: window.innerHeight/2}), i * 100);
+      }
+    }
+    
+    function closePopup() {
+      document.getElementById('popup').style.display = 'none';
+    }
+    
+    // نافذة الشهادات
+    function showCert(idx) {
+      const c = certs[lang][idx];
+      document.getElementById('certPopupImg').src = c.img;
+      document.getElementById('certPopupTitle').textContent = c.name;
+      document.getElementById('certPopupName').textContent = texts[lang].name;
+      document.getElementById('certPopupFooter').textContent = c.footer;
+      document.getElementById('certPopup').style.display = 'block';
+      
+      // إضافة تأثير سحري
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => createMagicParticles({clientX: window.innerWidth/2, clientY: window.innerHeight/2}), i * 100);
+      }
+    }
+    
+    function closeCertPopup() {
+      document.getElementById('certPopup').style.display = 'none';
+    }
+    
+    // AI Chatbot
+    const chatbotMessages = document.getElementById('chatbotMessages');
+    
+    function sendMessage() {
+      const input = document.getElementById('chatbotInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+      
+      addMsg('user', msg);
+      input.value = '';
+      
+      // تأثير سحري عند الإرسال
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => createMagicParticles({clientX: window.innerWidth/2, clientY: window.innerHeight/2}), i * 100);
+      }
+      
+      setTimeout(() => {
+        addMsg('ai', aiReply(msg));
+      }, 800);
+    }
+    
+    function addMsg(from, text) {
+      const color = (from === 'user') ? 'var(--main-color)' : 'var(--hover-color)';
+      const align = (lang === 'ar') ? 'right' : (from === 'user' ? 'right' : 'left');
+      
+      chatbotMessages.innerHTML += `<div style="text-align:${align};margin:5px 0;">
+        <span style="background:${color};color:#fff;padding:5px 11px;border-radius:9px;display:inline-block;">
+          ${text}
+        </span></div>`;
+      
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+    
+    function aiReply(q) {
+      const answers = {
+        en: [
+          "Hello! How can I help you?",
+          "I'm Moumen ZwD's magic AI assistant.",
+          "Ask me about skills, projects, certificates, or try image generation & translation!",
+          "Try clicking on any skill or certificate for a surprise!"
+        ],
+        ar: [
+          "مرحبًا! كيف يمكنني مساعدتك؟",
+          "أنا مساعد الذكاء الاصطناعي السحري لمومن زواد.",
+          "اسألني عن المهارات أو المشاريع أو جرب توليد الصور والترجمة!",
+          "جرب الضغط على أي مهارة أو شهادة للمزيد!"
+        ]
+      };
+      
+      if (q.toLowerCase().includes('hello') || q.includes('مرحبا')) return answers[lang][0];
+      if (q.toLowerCase().includes('project') || q.includes('مشروع')) return answers[lang][2];
+      if (q.toLowerCase().includes('image') || q.includes('صورة')) return answers[lang][3];
+      if (q.toLowerCase().includes('translate') || q.includes('ترجم')) return answers[lang][2];
+      
+      return answers[lang][1];
+    }
+    
+    // توليد صورة من بحث Google
+    function generateImg() {
+      const prompt = document.getElementById('imgPrompt').value.trim();
+      if(!prompt) return;
+      
+      // تأثير سحري
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => createMagicParticles({clientX: window.innerWidth/2, clientY: window.innerHeight/2}), i * 100);
+      }
+      
+      // فتح بحث جوجل للصور في نافذة جديدة
+      const googleUrl = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(prompt)}`;
+      window.open(googleUrl, '_blank');
+      
+      // وللجمالية نظهر صورة ديمو
+      document.getElementById('aiImg').src = `https://source.unsplash.com/340x140/?${encodeURIComponent(prompt)}`;
+    }
+    
+    // الترجمة عبر Google Translate
+    function translateText() {
+      const text = document.getElementById('transInput').value.trim();
+      if (!text) return;
+      
+      // تأثير سحري
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => createMagicParticles({clientX: window.innerWidth/2, clientY: window.innerHeight/2}), i * 100);
+      }
+      
+      let from='auto', to= lang==='ar'?'ar':'en';
+      window.open(`https://translate.google.com/?sl=${from}&tl=${to}&text=${encodeURIComponent(text)}&op=translate`, '_blank');
+    }
+    
+    // نموذج التواصل مع إرسال عبر Formspree
+    document.getElementById('contactForm').onsubmit = function(e){
+      e.preventDefault();
+      
+      let name = document.getElementById('contactName').value.trim();
+      let email = document.getElementById('contactEmail').value.trim();
+      let subject = document.getElementById('contactSubject').value.trim();
+      let msg = document.getElementById('contactMsg').value.trim();
+      let result = document.getElementById('contactResult');
+      
+      if(!name||!email||!msg||!subject) {
+        result.textContent = (lang==='ar'?"يرجى ملء جميع الحقول":"Please fill all fields");
+        return false;
+      }
+      
+      // تأثير سحري عند الإرسال
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => createMagicParticles({clientX: window.innerWidth/2, clientY: window.innerHeight/2}), i * 100);
+      }
+      
+      // إرسال باستخدام Formspree (يمكنك تغيير الرابط لاحقاً)
+      fetch("https://formspree.io/f/xleqjgwq", {
+        method: "POST",
+        headers: { 'Accept': 'application/json' },
+        body: JSON.stringify({name,email,subject,message:msg})
+      }).then(r => {
+        if(r.ok)
+          result.textContent = (lang==='ar'?"تم إرسال رسالتك بنجاح!":"Your message was sent successfully!");
+        else
+          result.textContent = (lang==='ar'?"حدث خطأ أثناء الإرسال":"Sending failed, try again!");
+      }).catch(_=>{
+        result.textContent = (lang==='ar'?"حدث خطأ أثناء الإرسال":"Sending failed, try again!");
+      });
+      
+      document.getElementById('contactForm').reset();
+      return false;
+    };
+    
+    // تأثيرات إضافية عند التمرير
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      document.querySelector('.background-anim').style.transform = `translateY(${scrollY * 0.2}px)`;
+    });
+  </script>
+</body>
+</html>
